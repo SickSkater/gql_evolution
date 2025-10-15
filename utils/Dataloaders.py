@@ -1,9 +1,11 @@
 import logging
 import datetime
+import typing
 from sqlalchemy import select
 from functools import cache
+import enum
 
-from DBDefinitions import EventModel, EventUserModel
+from DBDefinitions import EventModel, EventUserModel, EventPaymentDetails, EventWorkDetails
 
 def update(destination, source=None, extraValues={}):
     """Updates destination's attributes with source's attributes.
@@ -85,6 +87,16 @@ def createLoaders(asyncSessionMaker):
         @cache
         def eventusers(self):
             return createLoader(asyncSessionMaker, EventUserModel)
+
+        @property
+        @cache
+        def paymentDetails(self):
+            return createLoader(asyncSessionMaker, EventPaymentDetails)
+
+        @property
+        @cache
+        def workDetails(self):
+            return createLoader(asyncSessionMaker, EventWorkDetails)
         
     return Loaders()
 
@@ -140,8 +152,63 @@ def getUserFromInfo(info):
         if authorization is not None:
             if 'Bearer ' in authorization:
                 token = authorization.split(' ')[1]
+                # Demo tokens: map to demo users for testing
                 if token == "2d9dc5ca-a4a2-11ed-b9df-0242ac120003":
+                    # regular demo user
                     result = demouser
+                    context["user"] = result
+                if token == "verified-1111-2222-3333-444444444444":
+                    # Demo verified token mapping 
+                    demoverified = {
+                        **demouser,
+                        "id": "11111111-1757-4c5b-8626-f745bf6ae079",
+                        "name": "Verena",
+                        "surname": "Verified",
+                        "roles": [
+                            {
+                                "valid": True,
+                                "group": {"id": "grp-verified", "name": "VerifiedGroup"},
+                                "roletype": {"id": "role-verified", "name": "verified_user"}
+                            }
+                        ]
+                    }
+                    result = demoverified
                     context["user"] = result
     logging.debug("getUserFromInfo", result)
     return result
+
+
+def is_verified_user(info) -> bool:
+    """Return True if the current request user is considered a verified user.
+
+    For demo purposes this checks the roles array for a roletype named 'verified_user'.
+    """
+    user = getUserFromInfo(info)
+    if not user:
+        return False
+    roles = user.get("roles", [])
+    for r in roles:
+        rt = r.get("roletype")
+        if rt and rt.get("name") == "verified_user":
+            return True
+    return False
+
+
+class UserRole(enum.Enum):
+    ORDINARY = "ordinary"
+    VERIFIED = "verified"
+
+
+def get_user_id(info) -> typing.Optional[str]:
+    """Return user id from context if available (demo tokens populate it)."""
+    user = getUserFromInfo(info)
+    if not user:
+        return None
+    return user.get("id")
+
+
+def get_user_role(info) -> UserRole:
+    """Return UserRole.VERIFIED or UserRole.ORDINARY."""
+    if is_verified_user(info):
+        return UserRole.VERIFIED
+    return UserRole.ORDINARY

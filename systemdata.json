@@ -1,94 +1,125 @@
 {
     "events": [
         {
-            "id": "2ce31150-1757-4c5b-8626-f745bf6ae079",
-            "name": "corrupted event",
-            "startdate": "2021-14-01 00:00:00"
+            "id": "1ce31150-1757-4c5b-8626-f745bf6ae079",
+            "name": "Test Event Full",
+            "customfield": "Full demo event with payment and work details",
+            "startdate": "2025-11-01T09:00:00",
+            "enddate": "2025-11-02T17:00:00",
+            "created": "2025-10-01T08:00:00",
+            "lastchange": "2025-10-05T12:30:00",
+            "payment_details": {
+                "account_number": "1234567890",
+                "bank_code": "0100",
+                "payout": "bank_transfer",
+                "sum_amount": "1500",
+                "sum_ammount_in_weeks": "4",
+                "rpp_total": "200",
+                "rpp_social": "80",
+                "rpp_health": "120"
+            },
+            "work_details": {
+                "hours_per_week": "40",
+                "range_of_work": "development",
+                "range_of_work_unit": "hours",
+                "work_task": "feature implementation",
+                "start_of_work": "2025-11-01T09:00:00",
+                "monthly_salary": "3000",
+                "place_of_work": "Remote",
+                "bonus_per_part": "50",
+                "working_hours": "9-17",
+                "range_of_holidays": "2",
+                "travel_expenses": "100",
+                "working_conditions": "none",
+                "classified_information": "none",
+                "confidentiality_level": "none",
+                "author_rules": "none",
+                "place_of_handover": "email",
+                "responsible_person": "John Doe"
+            }
         },
         {
-            "id": "45b2df80-ae0f-11ed-9bd8-0242ac110002" , 
-            "name": "Zkouška", 
-            "name_en": "Exam", 
-            "eventtype_id": "b87d3ff0-8fd4-11ed-a6d4-0242ac110002",
-            
-            "startdate": "2023-04-19T08:00:00", 
-            "enddate": "2023-04-19T09:00:00",
-            "_chunk": 2
+            "id": "11111111-1757-4c5b-8626-f745bf6ae079",
+            "name": "Test Event Minimal",
+            "customfield": "Simple event",
+            "startdate": "2025-12-01T10:00:00",
+            "enddate": "2025-12-01T12:00:00",
+            "created": "2025-10-02T09:00:00"
         },
         {
-            "id": "4dccf52f-4117-403c-932a-5691c0d020b1" , 
-            "name": "2021/22", 
-            "name_en": "2021/22", 
-            "eventtype_id": "a517c2fd-8dc7-4a2e-a107-cbdb88ba2aa5",
-            
-            "startdate": "2021-09-01T00:00:00", 
-            "enddate": "2022-09-01T00:00:00",
-            "_chunk": 0
+            "id": "a1b2c3d4-0000-4000-8000-000000000001",
+            "name": "Workshop Alpha",
+            "customfield": "Workshop with two participants",
+            "startdate": "2025-11-10T09:00:00",
+            "enddate": "2025-11-10T16:00:00",
+            "created": "2025-10-03T09:00:00",
+            "payment_details": {
+                "account_number": "555666777",
+                "bank_code": "0200",
+                "payout": "cash",
+                "sum_amount": "800",
+                "rpp_total": "50"
+            },
+            "work_details": {
+                "hours_per_week": "8",
+                "work_task": "hands-on lab",
+                "start_of_work": "2025-11-10T09:00:00",
+                "monthly_salary": "0",
+                "place_of_work": "Onsite"
+            }
         },
         {
-            "id": "5194663f-11aa-4775-91ed-5f3d79269fed" , 
-            "name": "2022/23", 
-            "name_en": "2022/23", 
-            "eventtype_id": "a517c2fd-8dc7-4a2e-a107-cbdb88ba2aa5",
-            
-            "startdate": "2022-09-01T00:00:00", 
-            "enddate": "2023-09-01T00:00:00",
-            "_chunk": 0
-        },
-        {
-            "id": "a64871f8-2308-48ff-adb2-33fb0b0741f1" , 
-            "name": "2023/24", 
-            "name_en": "2023/24", 
-            "eventtype_id": "a517c2fd-8dc7-4a2e-a107-cbdb88ba2aa5",
-            
-            "startdate": "2023-09-01T00:00:00", 
-            "enddate": "2024-09-01T00:00:00",
-            "_chunk": 0
-        },
-        {
-            "id": "9d05f000-7a9d-495d-9257-b597c5c6cb6a" , 
-            "name": "2024/25", 
-            "name_en": "2024/25", 
-            "eventtype_id": "a517c2fd-8dc7-4a2e-a107-cbdb88ba2aa5",
-            
-            "startdate": "2024-09-01T00:00:00", 
-            "enddate": "2025-09-01T00:00:00",
-            "_chunk": 0
-        },
-        {
-            "id": "08ff1c5d-9891-41f6-a824-fc6272adc189" , 
-            "name": "2022/23 ZS", 
-            "name_en": "2022/23 WS", 
-            "eventtype_id": "69ec2b0b-a39d-40df-9cea-e295b36749c9",
-            "masterevent_id": "5194663f-11aa-4775-91ed-5f3d79269fed",
-
-            "startdate": "2022-09-01T00:00:00", 
-            "enddate": "2023-03-01T00:00:00",
-            "_chunk": 1
-        },
-        {
-            "id": "0945ad17-3a36-4d33-b849-ad88144415ba" , 
-            "name": "2022/23 LS", 
-            "name_en": "2022/23 SS", 
-            "eventtype_id": "69ec2b0b-a39d-40df-9cea-e295b36749c9",
-            "masterevent_id": "5194663f-11aa-4775-91ed-5f3d79269fed",
-            
-            "startdate": "2023-03-01T00:00:00", 
-            "enddate": "2023-09-01T00:00:00",
-            "_chunk": 1
+            "id": "a1b2c3d4-0000-4000-8000-000000000002",
+            "name": "Design Sprint",
+            "customfield": "Multi-day sprint",
+            "startdate": "2025-11-15T09:00:00",
+            "enddate": "2025-11-17T17:00:00",
+            "created": "2025-10-04T09:00:00",
+            "payment_details": {
+                "account_number": "999888777",
+                "bank_code": "0300",
+                "payout": "bank_transfer",
+                "sum_amount": "2400",
+                "sum_ammount_in_weeks": "2",
+                "rpp_total": "300"
+            },
+            "work_details": {
+                "hours_per_week": "24",
+                "work_task": "design and prototype",
+                "start_of_work": "2025-11-15T09:00:00",
+                "monthly_salary": "0",
+                "place_of_work": "Hybrid"
+            }
         }
     ],
-
-    "events_users": [
+    "event_users": [
         {
-            "id": "89d1e684-ae0f-11ed-9bd8-0242ac110002", 
-            "user_id": "89d1e724-ae0f-11ed-9bd8-0242ac110002", 
-            "event_id": "45b2df80-ae0f-11ed-9bd8-0242ac110002"
+            "id": "22222222-1757-4c5b-8626-f745bf6ae079",
+            "event_id": "1ce31150-1757-4c5b-8626-f745bf6ae079",
+            "user_id": "33333333-1757-4c5b-8626-f745bf6ae079",
+            "state": "invited",
+            "created": "2025-10-06T10:00:00"
         },
         {
-            "id": "89d1f2d2-ae0f-11ed-9bd8-0242ac110002", 
-            "user_id": "89d1f34a-ae0f-11ed-9bd8-0242ac110002", 
-            "event_id": "45b2df80-ae0f-11ed-9bd8-0242ac110002"
+            "id": "33333333-1757-4c5b-8626-f745bf6ae079",
+            "event_id": "a1b2c3d4-0000-4000-8000-000000000001",
+            "user_id": "33333333-1757-4c5b-8626-f745bf6ae079",
+            "state": "confirmed",
+            "created": "2025-10-07T11:00:00"
+        },
+        {
+            "id": "44444444-1757-4c5b-8626-f745bf6ae079",
+            "event_id": "a1b2c3d4-0000-4000-8000-000000000002",
+            "user_id": "44444444-1757-4c5b-8626-f745bf6ae079",
+            "state": "confirmed",
+            "created": "2025-10-08T12:00:00"
+        },
+        {
+            "id": "55555555-1757-4c5b-8626-f745bf6ae079",
+            "event_id": "1ce31150-1757-4c5b-8626-f745bf6ae079",
+            "user_id": "44444444-1757-4c5b-8626-f745bf6ae079",
+            "state": "invited",
+            "created": "2025-10-09T12:00:00"
         }
-    ]    
+    ]
 }

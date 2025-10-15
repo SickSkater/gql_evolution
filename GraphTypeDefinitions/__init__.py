@@ -1,6 +1,7 @@
 import strawberry
+from .eventGQLModel import eventById, eventInsert, eventUpdate
 
-@strawberry.type(description="""Type for query root""")
+@strawberry.type(description="Type for query root")
 class Query:
     @strawberry.field(
         description="""Returns hello world"""
@@ -11,16 +12,12 @@ class Query:
     ) -> str:
         return "hello world"
 
-    from .eventGQLModel import event_by_id
-    event_by_id = event_by_id
+    eventById = eventById
 
-@strawberry.type(description="""Type for mutation root""")
+@strawberry.type(description="Type for mutation root")
 class Mutation:
-    from .eventGQLModel import event_insert
-    event_insert = event_insert
-
-    from .eventGQLModel import event_update
-    event_update = event_update
+    eventInsert = eventInsert
+    eventUpdate = eventUpdate
 
 schema = strawberry.federation.Schema(
     query=Query,
